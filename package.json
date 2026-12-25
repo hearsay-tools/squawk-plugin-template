@@ -1,0 +1,49 @@
+{
+  "name": "@hearsay-tools/squawk-plugin-template",
+  "version": "0.1.0",
+  "description": "An example plugin for Squawk: a page with the notes of a project.",
+  "keywords": ["squawk", "squawk-plugin"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hearsay-tools/squawk-plugin-template.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "squawk": ">=0.20.0 <1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "hsq plugins build",
+    "typecheck": "tsc --noEmit",
+    "check:package": "hsq plugins check",
+    "test": "npm run build && vitest run",
+    "test:browser": "npm run build && playwright test",
+    "test:built": "vitest run && playwright test",
+    "check": "npm run typecheck && npm test && npm run check:package"
+  },
+  "devDependencies": {
+    "@hearsay-tools/squawk": "0.20.0-dev.0",
+    "@playwright/test": "1.66.1",
+    "@tanstack/react-query": "5.101.2",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "24.19.1",
+    "@types/react": "19.2.17",
+    "esbuild": "0.28.1",
+    "jsdom": "29.1.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-router": "7.18.1",
+    "tailwindcss": "4.3.2",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  }
+}
