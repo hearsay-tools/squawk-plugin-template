@@ -4,6 +4,9 @@ A small plugin for [Squawk](https://github.com/hearsay-tools/squawk) that builds
 **Notes** page to a project: you add a note, Squawk saves it with the project, and the page lists it. Make your own
 repository from it, then change the example into your plugin.
 
+[Write a Squawk plugin](https://github.com/hearsay-tools/squawk/blob/main/docs/plugin-guide.md) is the guide from this
+template to a released plugin.
+
 ## First steps
 
 You need Node.js 24.21 or later and Git. The template uses npm: `hsq plugins compat` works only with npm.
