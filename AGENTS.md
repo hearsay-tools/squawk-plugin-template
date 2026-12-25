@@ -37,9 +37,8 @@ installs.
 - Libraries: the build puts a library of the page into `dist/screen.mjs`, so a development dependency is enough. Squawk runs
   no `npm install`, so list a library of the server in `dependencies` and in `bundleDependencies`.
 - From `src/screen/`, import values only from `src/constants.ts` and types from any server file.
-- Keep the versions of `react`, `react-dom`, `react-router` and `@tanstack/react-query` equal to the versions of the
-  cockpit. They are in `packages/web/package.json` of the Squawk repository, at the commit that
-  `npm view @hearsay-tools/squawk@<version> gitHead` prints. No command checks this.
+- `react`, `react-dom`, `react-router` and `@tanstack/react-query` must fit the cockpit. When one does not,
+  `check:package` names it and prints the command that installs the correct version.
 - Use ids, routes and saved keys that no other plugin uses.
 - Do not rename a saved key after a release. The notes of users are under it.
 - In a browser test, use your own page. The labels of the cockpit can change in each release.
@@ -49,6 +48,10 @@ installs.
 
 ## Reference
 
+- [Write a Squawk plugin](https://github.com/hearsay-tools/squawk/blob/main/docs/plugin-guide.md): the guide, from this
+  template to a released plugin.
 - [Plugin reference](https://github.com/hearsay-tools/squawk/blob/main/docs/plugins.md): what a plugin can register.
+- [Exports of the stable entries](https://github.com/hearsay-tools/squawk/blob/main/docs/plugin-entries.md): what a
+  plugin can import.
 - [Test a plugin package](https://github.com/hearsay-tools/squawk/blob/main/docs/plugins.md#test-a-plugin-package): the
   test host, the test cockpit and the browser test kit.

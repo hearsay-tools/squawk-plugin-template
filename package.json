@@ -31,7 +31,7 @@
     "check": "npm run typecheck && npm test && npm run check:package"
   },
   "devDependencies": {
-    "@hearsay-tools/squawk": "0.20.0-dev.12120",
+    "@hearsay-tools/squawk": "0.20.0-dev.12158",
     "@playwright/test": "1.66.1",
     "@tanstack/react-query": "5.101.2",
     "@testing-library/react": "16.3.2",
