@@ -45,7 +45,7 @@ jobs:
           npm install --no-save --no-audit --no-fund --ignore-scripts "@hearsay-tools/squawk@$VERSION"
           found=$(node --input-type=module -e "console.log('startPluginTestCockpit' in await import('@hearsay-tools/squawk/plugin/test'))")
           if [ "$found" = false ]; then
-            echo "::notice::Skipped Squawk $VERSION: it has no test cockpit for plugins. The next stable release has one."
+            echo "::notice::Skipped Squawk $VERSION: it has no test cockpit for plugins."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.tools.outputs.skip != 'true'

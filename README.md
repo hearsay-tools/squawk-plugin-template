@@ -24,10 +24,17 @@ You need Node.js 24.21 or later and Git. The template uses npm: `hsq plugins com
    | --- | --- |
    | `package.json` | `name`, `description` and `repository.url`. Keep the keyword `squawk-plugin`. Then run `npm install` to update `package-lock.json` |
    | `LICENSE` | The copyright line, or the whole license. For another license, change `license` in `package.json` too |
-   | `src/index.ts`, `src/notes.ts` | The ids, the route `/notes`, the title and the saved key `exampleNotes`. Two plugins with the same id or route do not load together |
+   | `src/index.ts` | The ids `notes`, the route and path `/notes`, the title and the label |
+   | `src/notes.ts` | The id `notes`, the two routes `/notes` and the saved key `exampleNotes` |
+   | `src/screen/index.tsx` | `route="notes"`, the request path `/notes` and the texts of the page |
+   | `test/` | The same paths, key and texts, in all three tests |
    | `README.md` | This text |
 
-4. On GitHub, add the topic `squawk-plugin` to your repository. People find plugins by this topic and by the npm keyword.
+   `git grep -n -i notes src test` lists each place in the code. Two plugins with the same id or route do not load
+   together, so change them before you release.
+
+4. Run `npm run check` and `npm run test:browser` again.
+5. On GitHub, add the topic `squawk-plugin` to your repository. People find plugins by this topic and by the npm keyword.
 
 The release workflow refuses to publish while `package.json` has the name of the template.
 

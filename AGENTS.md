@@ -37,7 +37,9 @@ installs.
 - Libraries: the build puts a library of the page into `dist/screen.mjs`, so a development dependency is enough. Squawk runs
   no `npm install`, so list a library of the server in `dependencies` and in `bundleDependencies`.
 - From `src/screen/`, import values only from `src/constants.ts` and types from any server file.
-- Keep the versions of `react`, `react-dom`, `react-router` and `@tanstack/react-query` equal to the versions of the cockpit.
+- Keep the versions of `react`, `react-dom`, `react-router` and `@tanstack/react-query` equal to the versions of the
+  cockpit. They are in `packages/web/package.json` of the Squawk repository, at the commit that
+  `npm view @hearsay-tools/squawk@<version> gitHead` prints. No command checks this.
 - Use ids, routes and saved keys that no other plugin uses.
 - Do not rename a saved key after a release. The notes of users are under it.
 - In a browser test, use your own page. The labels of the cockpit can change in each release.

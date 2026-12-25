@@ -8,6 +8,7 @@ const message = (error: unknown) => error instanceof Error ? error.message : Str
 export default function NotesScreen() {
   const [notes, setNotes] = useState<Note[]>();
   const [text, setText] = useState('');
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string>();
 
   const load = useCallback(async (signal?: AbortSignal) => {
@@ -28,12 +29,16 @@ export default function NotesScreen() {
 
   const add = async (event: FormEvent) => {
     event.preventDefault();
+    if (saving) return;
+    setSaving(true);
     try {
       await pluginApiRequest<Note>('/notes', { method: 'POST', body: { text } });
       setText('');
       await load();
     } catch (reason) {
       setError(message(reason));
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -42,11 +47,12 @@ export default function NotesScreen() {
       <form className="flex flex-wrap items-end gap-2" onSubmit={event => { void add(event); }}>
         <div className="grid min-w-0 flex-1 gap-1">
           <Label htmlFor="new-note">New note</Label>
-          <Input id="new-note" value={text} maxLength={NOTE_MAX_LENGTH} onChange={event => { setText(event.target.value); }} />
+          <Input id="new-note" value={text} maxLength={NOTE_MAX_LENGTH} readOnly={saving} onChange={event => { setText(event.target.value); }} />
         </div>
-        <Button type="submit" disabled={text.trim() === ''}>Add note</Button>
+        <Button type="submit" disabled={saving || text.trim() === ''}>Add note</Button>
       </form>
       {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
+      {!notes && !error && <p role="status" className="mt-6 text-sm text-muted-foreground">Loading notes…</p>}
       {notes?.length === 0 && <p className="mt-6 text-sm text-muted-foreground">No notes yet.</p>}
       {notes && notes.length > 0 && (
         <ul aria-label="Notes" className="mt-6 divide-y divide-border rounded-md border border-border">
