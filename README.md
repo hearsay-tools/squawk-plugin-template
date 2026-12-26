@@ -48,9 +48,10 @@ npm run build
 hsq plugins install .
 ```
 
-Squawk shows the plugin and asks you to trust it: a plugin runs with all permissions of Squawk. Restart `hsq serve`, then
-open **Notes** in the sidebar of a project. After a change, build again, run `hsq plugins update squawk-plugin-template` and
-restart. `hsq plugins remove squawk-plugin-template` removes the plugin. The id is the package name without its scope.
+Squawk shows the plugin and asks you to trust it: a plugin runs with all permissions of Squawk. Restart `hsq serve`, open
+a project and select **Notes** in the **Ground** menu. A Squawk without that menu has **Notes** in the sidebar. After a
+change, build again, run `hsq plugins update squawk-plugin-template` and restart.
+`hsq plugins remove squawk-plugin-template` removes the plugin. The id is the package name without its scope.
 
 ## Change the example
 
